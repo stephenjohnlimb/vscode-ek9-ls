@@ -157,9 +157,11 @@
       "\t// Name of the package",
       "\tdescription <- \"${1:Basic Package}\"",
       "",
+      "\tversion <- ${2:1.0.0-0}",
+      "",
       "\t// List of files to be included in the build",  
       "\tincludeFiles <- [",
-      "\t\t\"${2:file.ek9}\"",
+      "\t\t\"${3:file.ek9}\"",
       "\t\t]",
       "$0"
     ],
@@ -173,6 +175,8 @@
       "\t// Name of the package",
       "\tdescription <- \"${1:Project Package}\"",
         "",
+      "\tversion <- ${2:1.0.0-0}",
+      "",
       "\t// Include all ek9 source files found under directory",
       "\tapplyStandardIncludes <- true",
       "$0"
@@ -187,20 +191,22 @@
       "\t// Name of the package",
       "\tdescription <- \"${1:Project Package}\"",
       "",
+      "\tversion <- ${2:1.0.0-0}",
+      "",
       "\t// Include all ek9 source files found under directory",  
       "\tapplyStandardIncludes <- true",
       "",
       "\t// Exclude standard list of files such as .gitignore",
-      "\tapplyStandardExcludes <- ${2|true,false|}",
+      "\tapplyStandardExcludes <- ${3|true,false|}",
       "",
       "\t// Dependencies and what if any to exclude",
       "",
       "\tdeps <- {",
-      "\t\t\"${3:dep1}\": \"${4:0.0.1-0}\"",
+      "\t\t\"${4:dep1}\": \"${5:1.0.0-0}\"",
       "\t\t}",
       "",
       "\texcludeDeps <- {",
-      "\t\t\"${5:fromDependency}\": \"${6:excludeDependency}\"",
+      "\t\t\"${6:fromDependency}\": \"${7:excludeDependency}\"",
       "\t\t}",
       "$0"
     ],
@@ -211,10 +217,11 @@
     "body": [  
       "defines package",
       "",
-      "\t// Is this package to be accessible",
+      "\t// Can this package be published, and if so is it accessible to everyone",
+      "\tpublishable <- true",
       "\tpublicAccess <- ${1|true,false|}",
       "",
-      "\tversion <- ${2:0.0.1-0}",
+      "\tversion <- ${2:1.0.0-0}",
       "",
       "\t// Name of the package",
       "\tdescription <- \"${3:New Package}\"",
@@ -238,7 +245,7 @@
       "\t// Dependencies and what if any to exclude",
       "",
       "\tdeps <- {",
-      "\t\t\"${9:dep1}\": \"${10:0.0.1-0}\"",
+      "\t\t\"${9:dep1}\": \"${10:1.0.0-0}\"",
       "\t\t}",
       "",
       "\texcludeDeps <- {",
@@ -339,7 +346,7 @@
   "Dynamic Pure Function" : {
     "prefix": "_dypufun",
     "body": [  
-      "${1:delegate} <- (${2:params}) is ${3:base}",      
+      "${1:delegate} <- (${2:params}) is ${3:base} as pure",
       "\t$0"
     ],
     "description": "New dynamic pure function extending abstract function"
@@ -389,7 +396,7 @@
     "prefix": "_exfun1",
     "body": [  
       "$1() is ${2:base}",
-      "\t-> ${3:arg} as ${4:type}",
+      "\t-> ${3:item} as ${4:type}",
       "\t$0"
     ],
     "description": "New function extending abstract function one parameter"
@@ -398,7 +405,7 @@
     "prefix": "_exfunr1",
     "body": [  
       "$1() is ${2:base}",
-      "\t-> ${3:arg1} as ${4:type}",
+      "\t-> ${3:item} as ${4:type}",
       "\t<- ${5:rtn} as ${6:type}: $7",
       "\t$0"
     ],
@@ -409,8 +416,8 @@
     "body": [  
       "$1() is ${2:base}",
       "\t->",
-      "\t\t${3:arg1} as ${4:type}",
-      "\t\t${5:arg2} as ${6:type}",
+      "\t\t${3:first} as ${4:type}",
+      "\t\t${5:second} as ${6:type}",
       "\t$0"
     ],
     "description": "New function extending abstract function two parameters"
@@ -420,8 +427,8 @@
     "body": [  
       "$1() is ${2:base}",
       "\t->",
-      "\t\t${3:arg1} as ${4:type}",
-      "\t\t${5:arg2} as ${6:type}",
+      "\t\t${3:first} as ${4:type}",
+      "\t\t${5:second} as ${6:type}",
       "\t<-",
       "\t\t${7:rtn} as ${8:type}: $9",
       "\t$0"
@@ -449,7 +456,7 @@
     "prefix": "_methfun1",
     "body": [  
       "$1()",
-      "\t-> ${2:arg} as ${3:type}",
+      "\t-> ${2:item} as ${3:type}",
       "\t$0"
     ],
     "description": "New function or method one parameter"
@@ -458,7 +465,7 @@
     "prefix": "_methfunr1",
     "body": [  
       "$1()",
-      "\t-> ${2:arg} as ${3:type}",
+      "\t-> ${2:item} as ${3:type}",
       "\t<- ${4:rtn} as ${5:type}: $6",
       "\t$0"
     ],
@@ -469,8 +476,8 @@
     "body": [  
       "$1()",
       "\t->",
-      "\t\t${2:arg1} as ${3:type}",
-      "\t\t${4:arg2} as ${5:type}",
+      "\t\t${2:first} as ${3:type}",
+      "\t\t${4:second} as ${5:type}",
       "\t$0"
     ],
     "description": "New function or method two parameters"
@@ -480,8 +487,8 @@
     "body": [  
       "$1()",
       "\t->",
-      "\t\t${2:arg1} as ${3:type}",
-      "\t\t${4:arg2} as ${5:type}",
+      "\t\t${2:first} as ${3:type}",
+      "\t\t${4:second} as ${5:type}",
       "\t<-",
       "\t\t${6:rtn} as ${7:type}: $8",
       "\t$0"
@@ -494,13 +501,13 @@
       "$1() as abstract",
       "$0"
     ],
-    "description": "New abstract function or method"
+    "description": "New abstract method, a function also needs a parameter or return"
   },
   "Abstract Method/Function with return" : {
     "prefix": "_absmethfunr",
     "body": [  
       "$1() as abstract",
-      "\t<- ${2:rtn} as ${3:type}",
+      "\t<- ${2:rtn} as ${3:type}?",
       "$0"
     ],
     "description": "New abstract function or method with return"
@@ -509,7 +516,7 @@
     "prefix": "_absmethfun1",
     "body": [  
       "$1() as abstract",
-      "\t-> ${2:arg} as ${3:type}",
+      "\t-> ${2:item} as ${3:type}",
       "$0"
     ],
     "description": "New abstract function or method one parameter"
@@ -518,8 +525,8 @@
     "prefix": "_absmethfunr1",
     "body": [  
       "$1() as abstract",
-      "\t-> ${2:arg} as ${3:type}",
-      "\t<- ${4:rtn} as ${5:type}",
+      "\t-> ${2:item} as ${3:type}",
+      "\t<- ${4:rtn} as ${5:type}?",
       "$0"
     ],
     "description": "New abstract function or method one parameter and return"
@@ -529,8 +536,8 @@
     "body": [  
       "$1() as abstract",
       "\t->",
-      "\t\t${2:arg1} as ${3:type}",
-      "\t\t${4:arg2} as ${5:type}",
+      "\t\t${2:first} as ${3:type}",
+      "\t\t${4:second} as ${5:type}",
       "$0"
     ],
     "description": "New abstract function or method two parameters"
@@ -540,10 +547,10 @@
     "body": [  
       "$1() as abstract",
       "\t->",
-      "\t\t${2:arg1} as ${3:type}",
-      "\t\t${4:arg2} as ${5:type}",
+      "\t\t${2:first} as ${3:type}",
+      "\t\t${4:second} as ${5:type}",
       "\t<-",
-      "\t\t${6:rtn} as ${7:type}",
+      "\t\t${6:rtn} as ${7:type}?",
       "$0"
     ],
     "description": "New abstract function or method two parameters and return"
@@ -569,7 +576,7 @@
     "prefix": "_ovmeth1",
     "body": [  
       "override $1()",
-      "\t-> ${2:arg} as ${3:type}",
+      "\t-> ${2:item} as ${3:type}",
       "\t$0"
     ],
     "description": "Override method one parameter"
@@ -578,7 +585,7 @@
     "prefix": "_ovmethr1",
     "body": [  
       "override $1()",
-      "\t-> ${2:arg} as ${3:type}",
+      "\t-> ${2:item} as ${3:type}",
       "\t<- ${4:rtn} as ${5:type}: $6",
       "\t$0"
     ],
@@ -589,8 +596,8 @@
     "body": [  
       "override $1()",
       "\t->",
-      "\t\t${2:arg1} as ${3:type}",
-      "\t\t${4:arg2} as ${5:type}",
+      "\t\t${2:first} as ${3:type}",
+      "\t\t${4:second} as ${5:type}",
       "\t$0"
     ],
     "description": "Override method two parameters"
@@ -600,8 +607,8 @@
     "body": [  
       "override $1()",
       "\t->",
-      "\t\t${2:arg1} as ${3:type}",
-      "\t\t${4:arg2} as ${5:type}",
+      "\t\t${2:first} as ${3:type}",
+      "\t\t${4:second} as ${5:type}",
       "\t<-",
       "\t\t${6:rtn} as ${7:type}: $8",
       "\t$0"
@@ -619,8 +626,8 @@
   "Abstract Operator and return" : {
     "prefix": "_absopr",
     "body": [  
-      "operator ${1|$,?,!,#<,#>,#?,#^,length,empty|} as abstract",
-      "\t<- ${2:rtn} as ${3:type}",
+      "operator ${1|$,$$,!,~,#<,#>,#^,abs,sqrt,length,empty|} as pure abstract",
+      "\t<- ${2:rtn} as ${3:type}?",
       "$0"
     ],
     "description": "Abstract Operator and return"
@@ -629,7 +636,7 @@
     "prefix": ["_abasop1", "_absop1"],
     "body": [  
       "operator ${1|+=,-=,*=,/=,:=:,:~:,:^:,\\||} as abstract",
-      "\t-> ${2:arg} as ${3:type}",
+      "\t-> ${2:other} as ${3:type}",
       "$0"
     ],
     "description": "Abstract Operator one parameter"
@@ -637,9 +644,9 @@
   "Abstract Operator one param and return" : {
     "prefix": "_absopr1",
     "body": [  
-      "operator ${1|+,-,*,/,~,<,<=,>=,>,==,!=,<=>,<~>,<<,>>,not,and,or,xor,contains,matches,mod,rem,abs,sqrt|} as abstract",
-      "\t-> ${2:arg} as ${3:type}",
-      "\t<- ${4:rtn} as ${5:type}",
+      "operator ${1|+,-,*,/,^,<,<=,>=,>,==,<>,<=>,<~>,<<,>>,and,or,xor,contains,matches,mod,rem|} as pure abstract",
+      "\t-> ${2:other} as ${3:type}",
+      "\t<- ${4:rtn} as ${5:type}?",
       "$0"
     ],
     "description": "Abstract Operator one parameter and return"
@@ -655,7 +662,7 @@
   "Operator and return" : {
     "prefix": "_opr",
     "body": [  
-      "operator ${1|$,?,!,#<,#>,#?,#^,length,empty|}",
+      "operator ${1|$,$$,!,~,#<,#>,#?,#^,abs,sqrt,length,empty|} as pure",
       "\t<- ${2:rtn} as ${3:type}: $4",
       "\t$0"
     ],
@@ -665,7 +672,7 @@
     "prefix": "_op1",
     "body": [  
       "operator ${1|+=,-=,*=,/=,:=:,:~:,:^:,\\||}",
-      "\t-> ${2:arg} as ${3:type}",
+      "\t-> ${2:other} as ${3:type}",
       "\t$0"
     ],
     "description": "Operator one parameter"
@@ -673,12 +680,21 @@
   "Operator one param and return" : {
     "prefix": "_opr1",
     "body": [  
-      "operator ${1|+,-,*,/,~,<,<=,>=,>,==,!=,<=>,<~>,<<,>>,not,and,or,xor,contains,matches,mod,rem,abs,sqrt|}",
-      "\t-> ${2:arg} as ${3:type}",
+      "operator ${1|+,-,*,/,^,<,<=,>=,>,==,<>,<=>,<~>,<<,>>,and,or,xor,contains,matches,mod,rem|} as pure",
+      "\t-> ${2:other} as ${3:type}",
       "\t<- ${4:rtn} as ${5:type}: $6",
       "\t$0"
     ],
     "description": "Operator one parameter and return"
+  },
+  "Operator is set" : {
+    "prefix": "_opset",
+    "body": [
+      "override operator ? as pure",
+      "\t<- ${1:rtn} as Boolean: $2",
+      "\t$0"
+    ],
+    "description": "Operator ? to check if a value is set, always an override"
   },
   "If statement" : {
     "prefix": "_if",
@@ -726,11 +742,11 @@
   "If with guarded assignment" : {
     "prefix": "_ifga",
     "body": [  
-      "if $1 ?= $2 with $3",      
-      "\t$4",      
+      "if $1 := $2 then $1?",
+      "\t$3",
       "$0"
     ],
-    "description": "If statement using assignment"
+    "description": "If statement using assignment, enter the block only if the value is set"
   },
   "Switch statement" : {
     "prefix": ["_sw", "_switch"],
@@ -747,7 +763,7 @@
     "prefix": "_swex",
     "body": [  
       "${1:result} <- switch $2",
-      "\t${3:rtn} as ${4:type}: $5",
+      "\t<- ${3:rtn} as ${4:type}: $5",
       "\tcase $6",
       "\t\t$7",
       "\tdefault",      
@@ -787,7 +803,7 @@
     "prefix": "_trex",
     "body": [  
       "${1:result} <- try",
-      "\t<- ${2:rtn} as ${3:type}: $4",
+      "\t<- ${2:rtn} as ${3:type}?",
       "\t$0"
     ],
     "description": "Try with return statement"
@@ -797,7 +813,7 @@
     "body": [  
       "${1:result} <- try",
       "\t-> ${2:param} <- ${3:access}",
-      "\t<- ${4:rtn} as ${5:type}: $6",
+      "\t<- ${4:rtn} as ${5:type}?",
       "\t$0"
     ],
     "description": "Try with one param and return statement"
@@ -810,7 +826,7 @@
       "\t\t${2:param1} <- ${3:access1}",
       "\t\t${4:param2} <- ${5:access2}",
       "\t<-",
-      "\t\t${6:rtn} as ${7:type}: $8",
+      "\t\t${6:rtn} as ${7:type}?",
       "\t$0"
     ],
     "description": "Try with two params and return statement"
@@ -908,28 +924,28 @@
   "For Loop To Stream" : {
     "prefix": "_fols",
     "body": [  
-      "for ${1:i} in ${2:1} ... ${3:10} | ${4|filter by ,select with ,map by ,sort by ,group by ,join with ,split by ,uniq by ,tee in ,head ,tail ,skip ,flatten,call,async|} > ${5:stdout}"      
+      "for ${1:i} in ${2:1} ... ${3:10} | ${4|filter by ,reject by ,map by ,sort by ,sort \\| group by ,join with ,split by ,uniq by ,tee in ,head ,tail ,skip ,flatten,call,async|} > ${5:stdout}"
     ],
     "description": "For Loop to Stream"
   },
   "For Loop To Stream and Collect" : {
     "prefix": "_folsc",
     "body": [  
-      "${1:result} <- for ${2:i} in ${3:1} ... ${4:10} | ${5|filter by ,select with ,map by ,sort by ,group by ,join with ,split by ,uniq by ,tee in ,head ,tail ,skip ,flatten,call,async|} | collect as ${6:type}"      
+      "${1:result} <- for ${2:i} in ${3:1} ... ${4:10} | ${5|filter by ,reject by ,map by ,sort by ,sort \\| group by ,join with ,split by ,uniq by ,tee in ,head ,tail ,skip ,flatten,call,async|} | collect as ${6:type}"
     ],
     "description": "For Loop to Stream and Collect"
   },
   "Cat To Stream" : {
     "prefix": "_cats",
     "body": [  
-      "cat ${1:collection} | ${2|filter by ,select with ,map by ,sort by ,group by ,join with ,split by ,uniq by ,tee in ,head ,tail ,skip ,flatten,call,async|} > ${3:stdout}"      
+      "cat ${1:collection} | ${2|filter by ,reject by ,map by ,sort by ,sort \\| group by ,join with ,split by ,uniq by ,tee in ,head ,tail ,skip ,flatten,call,async|} > ${3:stdout}"
     ],
     "description": "Cat to Stream"
   },
   "Cat To Stream and Collect" : {
     "prefix": "_catsc",
     "body": [  
-      "${1:result} <- cat ${2:collection} | ${3|filter by ,select with ,map by ,sort by ,group by ,join with ,split by ,uniq by ,tee in ,head ,tail ,skip ,flatten,call,async|} | collect as ${4:type}"      
+      "${1:result} <- cat ${2:collection} | ${3|filter by ,reject by ,map by ,sort by ,sort \\| group by ,join with ,split by ,uniq by ,tee in ,head ,tail ,skip ,flatten,call,async|} | collect as ${4:type}"
     ],
     "description": "Cat to Stream and Collect"
   }

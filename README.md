@@ -36,6 +36,11 @@ Set indentation to two spaces as recommended in the [EK9 guide](https://ek9.io/s
 - Use `_if`, `_ifelse` or `_elseif` for branches. `_ifset` declares a variable and enters the block only if its value is set.
 - Type `_for`, `_forin`, `_forby`, `_while`, `_dowhile`, `_switch`, `_try`, `_catch` or `_finally` to find the existing statements by keyword.
 
+- Use `_opset` for `override operator ?`, which EK9 needs on types with properties (or use `default operator ?`).
+
+EK9 generates `<`, `<=`, `>`, `>=` and `<>` from `<=>` (or `==`). Only write those operators, or make `==` and `<=>`
+abstract, when the parameter is a different type.
+
 The short prefixes still work. For example, `_fol` and `_for` insert the same range loop.
 `_defpa4` selects the full package template directly. Both package templates are still available under `_defpa3`.
 
