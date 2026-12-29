@@ -27,6 +27,18 @@ same as debugging an EK9 program, see below.)
 
 Now includes text mate syntax highlighting and code snippets for common operations.
 
+## Code snippets
+
+In an `.ek9` file, type `_` and press Ctrl+Space to see the snippets. Use Tab to move between fields.
+Set indentation to two spaces as recommended in the [EK9 guide](https://ek9.io/structure.html).
+
+- Start a program with `_hello` or print an expression with `_println`.
+- Use `_if`, `_ifelse` or `_elseif` for branches. `_ifset` declares a variable and enters the block only if its value is set.
+- Type `_for`, `_forin`, `_forby`, `_while`, `_dowhile`, `_switch`, `_try`, `_catch` or `_finally` to find the existing statements by keyword.
+
+The short prefixes still work. For example, `_fol` and `_for` insert the same range loop.
+`_defpa4` selects the full package template directly. Both package templates are still available under `_defpa3`.
+
 ## Debugging EK9 programs (in development)
 
 The extension contributes an `ek9` debug type so you can set breakpoints in `.ek9` files, inspect the

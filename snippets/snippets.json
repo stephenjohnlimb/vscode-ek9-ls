@@ -20,6 +20,27 @@
     ],
     "description": "New EK9 source file"
   },
+  "Hello World" : {
+    "prefix": "_hello",
+    "body": [
+      "#!ek9",
+      "defines module ${1:introduction}",
+      "",
+      "\tdefines program",
+      "",
+      "\t\t${2:HelloWorld}()",
+      "\t\t\tstdout <- Stdout()",
+      "\t\t\tstdout.println(\"${3:Hello, World}\")$0"
+    ],
+    "description": "New EK9 program that prints a greeting"
+  },
+  "Print line" : {
+    "prefix": "_println",
+    "body": [
+      "Stdout().println(${1:\"message\"})$0"
+    ],
+    "description": "Print an expression to standard output"
+  },
   "Defines Module" : {      
     "prefix": "_defmod",      
     "body": [  
@@ -186,7 +207,7 @@
     "description": "Project Package Construct"
   },
   "Full Package" : {
-    "prefix": "_defpa3",
+    "prefix": ["_defpa3", "_defpa4"],
     "body": [  
       "defines package",
       "",
@@ -515,7 +536,7 @@
     "description": "New abstract function or method two parameters"
   },
   "Abstract Method/Function two params and return" : {
-    "prefix": "_absmethfr2",
+    "prefix": ["_absmethfr2", "_absmethfunr2"],
     "body": [  
       "$1() as abstract",
       "\t->",
@@ -605,7 +626,7 @@
     "description": "Abstract Operator and return"
   },
   "Abstract Operator one param" : {
-    "prefix": "_abasop1",
+    "prefix": ["_abasop1", "_absop1"],
     "body": [  
       "operator ${1|+=,-=,*=,/=,:=:,:~:,:^:,\\||} as abstract",
       "\t-> ${2:arg} as ${3:type}",
@@ -659,6 +680,40 @@
     ],
     "description": "Operator one parameter and return"
   },
+  "If statement" : {
+    "prefix": "_if",
+    "body": [
+      "if ${1:condition}",
+      "\t$0"
+    ],
+    "description": "If statement"
+  },
+  "If else statement" : {
+    "prefix": "_ifelse",
+    "body": [
+      "if ${1:condition}",
+      "\t$2",
+      "else",
+      "\t$0"
+    ],
+    "description": "If statement with an else branch"
+  },
+  "Else if clause" : {
+    "prefix": "_elseif",
+    "body": [
+      "else if ${1:condition}",
+      "\t$0"
+    ],
+    "description": "Add another condition to an if statement"
+  },
+  "If with declaration" : {
+    "prefix": "_ifset",
+    "body": [
+      "if ${1:value} <- ${2:getValue()}",
+      "\t$0"
+    ],
+    "description": "Declare a variable and enter the block if its value is set"
+  },
   "If with assignment" : {
     "prefix": "_ifa",
     "body": [  
@@ -678,7 +733,7 @@
     "description": "If statement using assignment"
   },
   "Switch statement" : {
-    "prefix": "_sw",
+    "prefix": ["_sw", "_switch"],
     "body": [  
       "switch $1",
       "\tcase $2",
@@ -701,7 +756,7 @@
     "description": "Switch expression"
   },
   "Try statement" : {
-    "prefix": "_tr",
+    "prefix": ["_tr", "_try"],
     "body": [  
       "try",
       "\t$0"
@@ -769,7 +824,7 @@
     "description": "Throw new Exception"
   },
   "Catch statement" : {
-    "prefix": "_catc",
+    "prefix": ["_catc", "_catch"],
     "body": [      
       "catch",  
       "\t-> ${1:ex} as ${2:Exception}",
@@ -778,12 +833,12 @@
     "description": "Catch statement"
   },
   "Finally statement" : {
-    "prefix": "_fin",
+    "prefix": ["_fin", "_finally"],
     "body": [        
       "finally",
       "\t$0"      
     ],
-    "description": "Catch statement"
+    "description": "Finally statement"
   },
   "Try catch statement" : {
     "prefix": "_trca",
@@ -810,7 +865,7 @@
     "description": "Try catch finally statement"
   },
   "While Loop" : {
-    "prefix": "_wh",
+    "prefix": ["_wh", "_while"],
     "body": [  
       "while ${1:item?}",      
       "\t$0"
@@ -818,7 +873,7 @@
     "description": "While Loop"
   },
   "Do/While Loop" : {
-    "prefix": "_dowh",
+    "prefix": ["_dowh", "_dowhile"],
     "body": [
       "do",
       "\t$0",
@@ -827,7 +882,7 @@
     "description": "Do/While Loop"
   },
   "For Loop In" : {
-    "prefix": "_foli",
+    "prefix": ["_foli", "_forin"],
     "body": [  
       "for ${1:item} in ${2:collection}",      
       "\t$0"
@@ -835,7 +890,7 @@
     "description": "For Loop"
   },
   "For Loop" : {
-    "prefix": "_fol",
+    "prefix": ["_fol", "_for"],
     "body": [  
       "for ${1:i} in ${2:1} ... ${3:10}",      
       "\t$0"
@@ -843,7 +898,7 @@
     "description": "For Loop"
   },
   "For Loop By Increment" : {
-    "prefix": "_folbi",
+    "prefix": ["_folbi", "_forby"],
     "body": [  
       "for ${1:i} in ${2:1} ... ${3:10} by ${4:2}",      
       "\t$0"
