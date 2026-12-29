@@ -322,7 +322,7 @@
 		<!-- Control flow keywords -->
 		<dict>
 			<key>match</key>
-			<string>\b(if|else|switch|given|case|when|default|while|for|do|try|catch|handle|finally|throw|assert)\b</string>
+			<string>\b(if|else|switch|given|case|when|default|while|for|do|try|catch|handle|finally|throw|assert|assertThrows|assertDoesNotThrow|require|sanitized)\b</string>
 			<key>name</key>
 			<string>keyword.control.ek9</string>
 		</dict>
@@ -350,7 +350,7 @@
 		<!-- Stream/pipeline operations -->
 		<dict>
 			<key>match</key>
-			<string>\b(cat|filter|select|map|sort|flatten|uniq|tee|head|tail|skip|join|split|group|collect|call|async)\b</string>
+			<string>\b(cat|filter|reject|map|sort|flatten|uniq|tee|head|tail|skip|join|split|group|collect|call|async)\b</string>
 			<key>name</key>
 			<string>keyword.operator.stream.ek9</string>
 		</dict>
@@ -417,24 +417,29 @@
 			<key>name</key>
 			<string>keyword.operator.copy-merge.ek9</string>
 		</dict>
-		<!-- Guard and conditional assignment operators -->
+		<!-- Assign-if-unset operator -->
 		<dict>
 			<key>match</key>
-			<string>(:=\?|\?=)</string>
+			<string>(:=\?)</string>
 			<key>name</key>
 			<string>keyword.operator.guard.ek9</string>
 		</dict>
 		<!-- Null coalescing operators -->
 		<dict>
 			<key>match</key>
-			<string>(\?\?|\?:)</string>
+			<string>(\?:)</string>
 			<key>name</key>
 			<string>keyword.operator.coalescing.ek9</string>
+		</dict>
+		<!-- Removed coalescing operators <=? and >=? (E01095), ?? and ??= (E01096): consumed whole with NO scope, so no part is coloured as an operator -->
+		<dict>
+			<key>match</key>
+			<string>(&lt;=\?|&gt;=\?|\?\?=?)</string>
 		</dict>
 		<!-- Coalescing comparison operators -->
 		<dict>
 			<key>match</key>
-			<string>(&lt;=\?|&gt;=\?|&lt;\?|&gt;\?)</string>
+			<string>(&lt;\?|&gt;\?)</string>
 			<key>name</key>
 			<string>keyword.operator.coalescing-comparison.ek9</string>
 		</dict>
