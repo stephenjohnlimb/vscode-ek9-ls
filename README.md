@@ -13,6 +13,27 @@ Clone the repo, then run `vsce package`; this will produce `ek9-ls-0.0.1.vsix`. 
 Main entery point for updating is `extension.ts` and also `package.json` for the visual configuration options.
 
 
+### Checking the snippets
+
+Run this after changing `snippets/snippets.json`, or when the EK9 compiler rules change. It needs Python 3.9 or later and
+a built EK9 compiler.
+
+```bash
+tools/check-snippets/check_snippets.py
+```
+
+It expands every snippet into a small program, once for each choice in a dropdown, and compiles them all. That takes about
+a minute. It uses the `ek9` on the PATH, so check that is the build you mean, or name one:
+
+```bash
+tools/check-snippets/check_snippets.py --ek9 ../ek9/ek9-wrapper/target/bin/ek9 \
+  --ek9-home ../ek9/compiler-cli/target --java-home /path/to/jdk-25
+```
+
+`--only 'Switch|Loop'` checks some of them, and `--keep DIR` keeps the programs to look at. A new snippet needs a case in
+`tools/check-snippets/cases.py`. The IntelliJ plugin's live templates are generated from these snippets, so afterwards run
+`tools/generate-live-templates.py` in `intellij-ek9-ls` too.
+
 ## Usage
 
 Set the `"ek9-ls.javaCommand"` configuration setting to the full path of Java i.e. (c:\jdk-21\bin\java).
@@ -35,7 +56,6 @@ Set indentation to two spaces as recommended in the [EK9 guide](https://ek9.io/s
 - Start a program with `_hello` or print an expression with `_println`.
 - Use `_if`, `_ifelse` or `_elseif` for branches. `_ifset` declares a variable and enters the block only if its value is set.
 - Type `_for`, `_forin`, `_forby`, `_while`, `_dowhile`, `_switch`, `_try`, `_catch` or `_finally` to find the existing statements by keyword.
-
 - Use `_opset` for `override operator ?`, which EK9 needs on types with properties (or use `default operator ?`).
 
 EK9 generates `<`, `<=`, `>`, `>=` and `<>` from `<=>` (or `==`). Only write those operators, or make `==` and `<=>`
