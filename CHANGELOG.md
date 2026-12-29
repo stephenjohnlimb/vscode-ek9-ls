@@ -12,5 +12,6 @@ All notable changes to this project will be documented in this file.
 - Updated Readme
 - Added more options so that LSP can be binary rather than require a java runtime
 - Corrected the code snippets to match the current EK9 compiler rules
+- Updated the syntax colouring to the current EK9 keywords and operators
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
